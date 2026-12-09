@@ -1,0 +1,34 @@
+# Daily homepage
+
+Public route: https://thoots.me/daily (Pages may normalize to /daily/).
+Plain HTML/CSS/JS, built alongside the existing portfolio and /spurs/.
+No build command is needed. Repository root remains the Pages output directory.
+Pages must install npm dependencies to bundle `jose` in Functions.
+
+## Connections
+
+- Weather: Open-Meteo Indianapolis, Fahrenheit, three days. Shared edge cache 30 minutes.
+- Football: existing `FOOTBALL_API_KEY` server secret; PL and Championship fixtures, 45-day window, six-hour shared edge cache. League-only, no cup promise. Missing competition access displays unavailable per club. Team current-competition coverage still requires live validation.
+- Games: editable links in daily/index.html.
+- Calendar: local browser dates, previous/next month, no events.
+- Theme: dark default; localStorage `daily-theme` stores appearance only.
+
+## Personal tasks (fail closed until configured)
+
+Create a Cloudflare Access self-hosted application for `thoots.me/api/daily/private/*` with an email allow policy for the owner only; leave /daily public. Use email one-time PIN if desired. Protect the same path on every enabled pages.dev/preview hostname or keep those deployments without personal secrets. JWT verification remains mandatory on every hostname even where the edge policy is absent.
+
+Set production Pages secrets/variables (never commit values):
+- TODOIST_API_TOKEN: prefer a read-only OAuth token (`data:read`). A personal API token has broader provider permissions even though this app only issues GET requests.
+- DAILY_OWNER_EMAIL: exact allowed owner email.
+- CF_ACCESS_TEAM_DOMAIN: `https://YOUR-TEAM.cloudflareaccess.com`, no trailing slash.
+- CF_ACCESS_AUD: the Access application audience.
+
+Existing FOOTBALL_API_KEY is reused. Do not copy production secrets into previews by default. Redeploy after changing variables.
+
+Sign-in navigates to /api/daily/private/login, which Access intercepts; after a verified owner session it returns to /daily/. Tasks fetch /api/daily/private/tasks; only signed app JWTs with correct issuer, audience, expiry and owner email may reach Todoist. Never authorize using dev_auth cookie or identity headers alone. No task content is placed in static files, logs or persistent/shared caches. Today uses the Todoist account's timezone and excludes overdue tasks; first 50 returned, with a link for more. No task completion controls.
+
+## Verification and release
+
+Run npm ci and npm test. Preview with `npx wrangler pages dev .` (do not publish .dev.vars). Verify root and /spurs/ remain unchanged, weather loads, both club payloads, desktop widths and light/dark persistence, leap-year/month navigation, signed-out access and forged-session denial on production and preview URLs. Configure Access before adding the Todoist token. Review provider quotas (cache is per edge location, not a global request ceiling). Existing site-wide DEV_PASSWORD middleware remains unchanged and is not trusted for task access.
+
+Deploy via the existing Git-integrated Cloudflare Pages production branch. Verify the live page contains its own title rather than Pages' fallback root page. Roll back through Cloudflare deployment history, or revert the homepage commit through GitHub. Never remove or rotate other site secrets as part of this release.

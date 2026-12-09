@@ -1,2 +1,5 @@
 website-tinkering/
 tottenham-relegation-tracker.code-workspace
+node_modules/
+.dev.vars
+.wrangler/

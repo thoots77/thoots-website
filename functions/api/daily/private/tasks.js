@@ -1,0 +1,3 @@
+import {owner} from '../../../../lib/daily/auth.js';
+import {json,upstream} from '../../../../lib/daily/shared.js';
+export async function onRequestGet(context){const auth=await owner(context);if(auth.error)return auth.error;try{const d=await upstream('https://api.todoist.com/api/v1/tasks/filter?query=today&limit=50',{headers:{Authorization:`Bearer ${context.env.TODOIST_API_TOKEN}`}});if(!Array.isArray(d.results))throw Error('Invalid tasks');return json({tasks:d.results.map(t=>({id:t.id,content:t.content,due:t.due})),hasMore:!!d.next_cursor});}catch{return json({error:'Tasks temporarily unavailable'},502);}}
