@@ -3,7 +3,7 @@
 Public route: https://thoots.me/daily (Pages may normalize to /daily/).
 Plain HTML/CSS/JS, built alongside the existing portfolio and /spurs/.
 No build command is needed. Repository root remains the Pages output directory.
-Pages must install npm dependencies to bundle `jose` in Functions.
+The required jose 6.1.3 JWT helpers are bundled in lib/vendor/jose.js, with the MIT license alongside. Pages can build Functions without npm installation. After dependency updates, regenerate the committed bundle with npm ci and npm run bundle:auth.
 
 ## Connections
 
