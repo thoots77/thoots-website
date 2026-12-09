@@ -8,7 +8,7 @@ The required jose 6.1.3 JWT helpers are bundled in lib/vendor/jose.js, with the 
 ## Connections
 
 - Weather: Open-Meteo Indianapolis, Fahrenheit, three days. Shared edge cache 30 minutes.
-- Football: existing `FOOTBALL_API_KEY` server secret; PL and Championship fixtures, 45-day window, six-hour shared edge cache. League-only, no cup promise. Missing competition access displays unavailable per club. Team current-competition coverage still requires live validation.
+- Football: existing `FOOTBALL_API_KEY` server secret; Premier League fixtures for Tottenham, 45-day window, six-hour shared edge cache. Oxford plays in League One, outside the current free coverage; show an explicit coverage message and official club link. No Championship query is made for Oxford. League-only, no cup promise.
 - Games: editable links in daily/index.html.
 - Calendar: local browser dates, previous/next month, no events.
 - Theme: dark default; localStorage `daily-theme` stores appearance only.
