@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseOxfordFixtures} from '../lib/daily/oxford.js';
+const now=Date.parse('2026-12-09T12:00:00Z');
+function fixture({date='2026-12-12T15:00:00Z',home='Oxford United',away='Blackpool',status='Fixture',tbc='0',timestamp=true}={}){return `<div data-fixture-id="123" data-display-mode="teaser" ${timestamp?`data-start-time="${Date.parse(date)/1000}"`:''} data-match-status="${status}" data-tbc="${tbc}"><div class="m-fixture__team-name m-fixture__team-name--home">${home}</div><div class="m-fixture__team-name m-fixture__team-name--away">${away}</div></div>`;}
+test('official epoch kickoff gives UTC without guessing UK dates or DST',()=>{const r=parseOxfordFixtures(fixture(),now);assert.deepEqual(r,{utcDate:'2026-12-12T15:00:00.000Z',status:'TIMED',home:true,opponent:'Blackpool'});const summer=parseOxfordFixtures(fixture({date:'2027-04-10T14:00:00Z'}),now);assert.equal(summer.utcDate,'2027-04-10T14:00:00.000Z');});
+test('selects earliest valid away fixture and decodes team names',()=>{const html=fixture({date:'2026-12-19T15:00Z'})+fixture({date:'2026-12-10T15:00Z',status:'Postponed'})+fixture({date:'2026-12-11T19:45Z',home:'Town &amp; County',away:'Oxford United'});assert.deepEqual(parseOxfordFixtures(html,now),{utcDate:'2026-12-11T19:45:00.000Z',status:'TIMED',home:false,opponent:'Town & County'});});
+test('rejects changed markup, unknown teams and unconfirmed kickoff instead of inventing a match',()=>{for(const html of ['<html>Challenge page</html>',fixture({timestamp:false}),fixture({home:'Other',away:'Another'}),fixture({tbc:'1'}),fixture({status:'Unknown'})])assert.throws(()=>parseOxfordFixtures(html,now));});
+test('does not select played matches or duplicate hero blocks',()=>{const hero=fixture().replace('data-display-mode="teaser"','data-display-mode="fixtures_hero"');assert.equal(parseOxfordFixtures(hero+fixture({date:'2026-12-01T15:00Z'}),now),null);});
