@@ -3,3 +3,6 @@ tottenham-relegation-tracker.code-workspace
 node_modules/
 .dev.vars
 .wrangler/
+
+homelab/daily-metrics/config.json
+__pycache__/
