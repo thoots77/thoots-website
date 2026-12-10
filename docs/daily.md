@@ -32,3 +32,7 @@ Sign-in navigates to /api/daily/private/login, which Access intercepts; after a 
 Run npm ci and npm test. Preview with `npx wrangler pages dev .` (do not publish .dev.vars). Verify root and /spurs/ remain unchanged, weather loads, both club payloads, desktop widths and light/dark persistence, leap-year/month navigation, signed-out access and forged-session denial on production and preview URLs. Configure Access before adding the Todoist token. Review provider quotas (cache is per edge location, not a global request ceiling). Existing site-wide DEV_PASSWORD middleware remains unchanged and is not trusted for task access.
 
 Deploy via the existing Git-integrated Cloudflare Pages production branch. Verify the live page contains its own title rather than Pages' fallback root page. Roll back through Cloudflare deployment history, or revert the homepage commit through GitHub. Never remove or rotate other site secrets as part of this release.
+
+## Interface updates — December 10, 2026
+
+Daily-game links use locally hosted SVG symbols in daily/icons.svg, including separate symbols for the three NYT puzzles. Football rows use simple decorative team shield icons, preserved during loading and unavailable states; these are custom symbols, not official club crests. All icons are hidden from screen readers while text labels remain accessible. The calendar Today button returns to the browser’s current month and keeps the existing current-date highlight. Asset URLs are versioned for this release so existing visitors receive the matching script and styles.
