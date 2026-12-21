@@ -8,7 +8,8 @@ The required jose 6.1.3 JWT helpers are bundled in lib/vendor/jose.js, with the 
 ## Connections
 
 - Weather: Open-Meteo Indianapolis, Fahrenheit, three days. Shared edge cache 30 minutes.
-- Football: existing `FOOTBALL_API_KEY` server secret; Premier League fixtures for Tottenham, 45-day window, six-hour shared edge cache. Oxford fixtures are parsed separately from the official men’s page at https://www.oufc.co.uk/fixture/list/62. Use UTC epoch kickoff timestamps, fixture status, and home/away team names. The combined response has a six-hour shared edge cache. No Championship query is made. Tottenham remains league-only; Oxford includes fixtures listed by the club. If markup changes or the next kickoff is unconfirmed, Oxford displays unavailable independently of Tottenham. No Google scraping, browser automation, or paid service is needed. Keep the club source link visible.
+- Football uses an hourly shared cache. Tottenham uses the server-side `FOOTBALL_API_KEY` for Premier League matches from 180 days ago through 45 days ahead. Oxford uses the men's [fixtures](https://www.oufc.co.uk/fixture/list/62) and [results](https://www.oufc.co.uk/fixture/result/62) across competitions. Keep the club link and data attribution visible.
+- Form shows up to five completed matches per club, newest on the right. Hover for scores. Shootouts count when both penalty scores are published. Missing results leave the next fixture visible.
 - Games: editable links in daily/index.html.
 - Calendar: local browser dates, previous/next month, no events.
 - Theme: dark default; localStorage `daily-theme` stores appearance only.
