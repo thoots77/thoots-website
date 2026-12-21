@@ -6,3 +6,9 @@
 #daily-app .gamelist>a.game{display:flex;align-items:center;gap:10px;min-width:0}#daily-app .game-icon{width:25px;height:25px;flex:0 0 25px;color:var(--accent)}#daily-app .puzzle-icon{width:13px;height:13px;vertical-align:-2px;margin-right:3px;color:var(--accent)}#daily-app .club{display:flex;align-items:flex-start;gap:11px}#daily-app .club-icon{width:29px;height:29px;flex:0 0 29px;color:var(--accent);margin-top:1px}#daily-app .club-details{min-width:0}#daily-app .calendar-controls{flex-wrap:wrap}#daily-app .calendar-controls button{min-height:28px}#daily-app .gamelist>div small a{display:inline-block;white-space:nowrap;margin-bottom:4px}
 
 #daily-app .homelab{grid-column:1/-1}#daily-app .homelab-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}#daily-app .homelab-value{font-size:24px;font-weight:400;margin:5px 0}#daily-app .homelab-metric small{display:block;color:var(--sub)}#daily-app .homelab-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px}#daily-app .homelab-links a{display:inline-flex;align-items:center;gap:8px}#daily-app .shortcut-icon{width:21px;height:21px;color:var(--accent);flex:none}#daily-app .homelab-status{color:var(--sub);margin-top:16px}#daily-app .homelab-meter{display:block;width:100%;height:5px;background:var(--line);border-radius:3px;margin:12px 0;overflow:hidden}#daily-app .homelab-meter>span{display:block;height:100%;background:var(--accent)}@media(max-width:540px){#daily-app .homelab-metrics{grid-template-columns:1fr;gap:18px}}
+
+.club-form{display:flex;gap:5px;margin-top:9px}
+.club-form span{display:grid;place-items:center;width:23px;height:23px;border-radius:6px;color:#15201c;font-size:12px;font-weight:750;cursor:help}
+.result-W{background:#8adbb0}
+.result-D{background:#cbd2d8}
+.result-L{background:#ffa59b}
